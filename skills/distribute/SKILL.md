@@ -58,8 +58,9 @@ Medium has a built-in discovery audience, so reach comes from **curation**, not 
 
 By the time you distribute, the visuals should already exist from the **design-brief** hand-off (per-section images for Substack/Medium, the PDF carousel for LinkedIn). Confirm the shared hero is in place — it doubles as the Substack thumbnail and the LinkedIn link-preview.
 
-If diagrams were rendered with archify, check that before posting:
-- every image the posts reference exists in `light-assets/` (and `dark-assets/` if used);
+Check before posting:
+- every image the posts reference, hero included, exists in both `light-assets/` and `dark-assets/`;
+- Substack goes in from `substack-paste.html`, not pasted Markdown;
 - the LinkedIn diagram slides are in the PDF;
 - no diagram is stale against the final text. If one is, run **refine** before posting.
 

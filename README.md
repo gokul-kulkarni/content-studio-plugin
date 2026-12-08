@@ -48,7 +48,7 @@ This keeps LinkedIn, Substack, and Medium telling the *same* story instead of dr
 |---|---|---|
 | `explore` | 1 | States assumptions up front, asks clarifying questions, runs an accuracy + framing pass, and locks the thesis spine and master content. The approval gate lives here. Optionally previews the core mental model as an archify diagram. |
 | `write-linkedin` | 2 | Carousel (slide-by-slide) + caption, from the locked content. Posted as a PDF document. |
-| `write-substack` | 2 | Long-form essay in Markdown, native to Substack's reading/email format. |
+| `write-substack` | 2 | Long-form essay in Markdown, native to Substack's reading/email format, plus a `substack-paste.html` with a Copy button and image-upload markers (Substack can't take pasted Markdown). |
 | `write-medium` | 2 | Medium article as clean semantic **HTML** (Medium doesn't render pasted Markdown). |
 | `refine` | 2–4 | Restructures rough drafts, clears confusions, and runs the cross-asset consistency + change-protocol re-sync, including re-rendering stale archify diagrams. |
 | `design-brief` | 3 | Produces a single **Claude Design hand-off artifact**: concise title + description per section (Substack/Medium images) and a slide-by-slide **PDF** brief (LinkedIn). With [archify](https://github.com/tt-a1i/archify) installed, it **renders** every diagram-shaped visual (mental model, flows, timelines, systems) as light/dark PNGs + interactive HTML. |
