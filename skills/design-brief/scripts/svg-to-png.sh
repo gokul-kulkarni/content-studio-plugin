@@ -4,12 +4,14 @@
 # Usage:
 #   svg-to-png.sh <input.svg> <output.png> [FRAME]
 #
-#   FRAME (optional) — fit the diagram into a fixed canvas, padded with the
-#   diagram's own background colour. Either WxH in CSS px or a preset:
+#   FRAME (optional) — scale the diagram up or down to fill ~92% of a fixed
+#   canvas, padded with the diagram's own background colour. Either WxH in
+#   CSS px or a preset:
 #     section  1600x900   (16:9 inline image for Substack / Medium)
 #     slide    1080x1350  (4:5 LinkedIn carousel slide)
 #     square   1080x1080  (1:1)
-#   Without FRAME the PNG keeps the diagram's intrinsic size.
+#   Without FRAME the PNG is the SVG at full intrinsic size, no margins (use
+#   this for a hand-made hero drawn at 1200x628).
 #
 # Env:
 #   SCALE       device scale factor (default 2 → crisp on retina / in PDFs)
@@ -75,7 +77,7 @@ if [ -n "$FRAME" ]; then
 <!doctype html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:${W}px;height:${H}px;background:${BG};}
 body{display:flex;align-items:center;justify-content:center;}
-img{max-width:92%;max-height:92%;object-fit:contain;}
+img{width:92%;height:92%;object-fit:contain;}
 </style></head><body><img src="file://${IN_ABS}"></body></html>
 HTML
   TARGET="file://$TMP/frame.html"

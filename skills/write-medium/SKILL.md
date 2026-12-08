@@ -25,6 +25,7 @@ Turn the **locked master content** for **$ARGUMENTS** into a Medium article. Med
 - **A hook in the first 1–2 sentences.** Medium shows a preview and emails the opening; the read ratio is decided early. Drop the reader into a concrete moment, then pivot.
 - **Sectioned body with subheadings** on every major beat. Medium is a reading experience — short paragraphs (1–3 sentences), generous whitespace, subheadings, and the occasional bullet list keep people scrolling.
 - **One pull quote** for the single most quotable line (Medium's large-quote style). This is the screenshot-and-share moment and the line a curator remembers.
+- **Say what was tested.** Where the piece asserts how a tool behaves, state what you ran and what you didn't, using the explore step's tested / not tested notes.
 - **Depth without padding.** Medium rewards genuinely useful length, but the read ratio punishes filler — every section should earn its place.
 - **A clear, open-ended ending** that lands the thesis and invites a response (responses are an engagement signal).
 - **Series continuity** — if part of a series, recall the previous piece early and tease the next at the end.

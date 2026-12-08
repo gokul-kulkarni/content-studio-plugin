@@ -25,21 +25,32 @@ Present the assumptions and questions, and let the person respond before going d
 
 Read the claims as a knowledgeable peer would. Gently correct anything imprecise, and *strengthen* the argument rather than merely fact-checking it. Frame it collaboratively — "you're right, with N precision tweaks" — never as a takedown. A wrong technical detail in a published post is a real credibility cost, so this pass matters. If the person invited correction, lean in confidently.
 
+### Run the claims before writing
+
+When the piece asserts how a tool behaves ("archiving the second change conflicts", "the step shows as blocked"), run it before the content locks. Save what you ran as a repro script in the draft folder (e.g. `repro.sh`: pinned versions, a temp folder, the exact commands), and record two lists in the master content:
+
+- **Tested** — each claim with the command that showed it, and the version.
+- **Not tested** — the paths you didn't run (another mode, the agent's own skill, CI).
+
+Every platform draft then says what was and wasn't tested, in plain words. A claim you can't run is either cut or stated as unverified.
+
 ## Pass 2 — Framing
 
-Find the single strongest angle and surface it explicitly. The raw framing is often weaker than what the material can support. Watch for three traps:
+Find the single strongest angle and surface it explicitly. The raw framing is often weaker than what the material can support. Watch for these traps:
 
 - **Self-undercutting framing** — a hook that contradicts the thesis (e.g. calling something "the same story repeated" when the whole point is that the last step breaks the pattern).
 - **Loss-framed when it could be forward-looking** — a negative/ominous angle where an evolutionary, momentum-forward one is truer to intent. Default to optimistic unless the person wants critique or warning — but confirm, don't impose.
 - **Pedantry-bait** — hard dates, exact figures ("70 years"), contestable specifics that invite "well, actually" replies. Strip them unless load-bearing; timeless framing ("always," "every leap") is stronger and unarguable.
 - **Jargon-only framing** — a title/spine built from insider terms ("Agent Hands: Tools & MCP") measurably underperforms a concrete, curiosity-gap one ("Stop Prompting. Start Specifying") on open rate and engagement. Lead with the shift or the stakes in plain words; save the jargon for the body.
+- **Descriptive titles** — a title that just names the topic ("Code review after AI") gets rejected. Propose **2–3 eyebrow-raising titles** (a claim, a reversal or a direct instruction, e.g. "Stop Reading AI's Code"), each with a **narrow, honest subtitle** that scopes the claim so it isn't overstated ("Not first. Not all of it."). Let the person pick at the gate.
 
 ## Output: the spine + the locked content
 
-End with two things:
+End with three things:
 
 1. **The spine** — one or two sentences capturing the thesis arc, the through-line every later asset will share. A useful shape: *"Every step in X traded A to gain B; the newest step is the boldest version of that move; and we're already maturing it."*
-2. **The master content** — the finalized, platform-neutral substance: the key beats in order, the one **running example** to use throughout, any code/figures, and (if part of a series) the call-back to the previous piece and the tease for the next. This is the single source of truth all platforms render from.
+2. **The title options** — the 2–3 titles and subtitles from Pass 2, with the one you'd pick.
+3. **The master content** — the finalized, platform-neutral substance: the key beats in order, the one **running example** to use throughout, any code/figures, the **tested / not tested** lists and repro script path, and (if part of a series) the call-back to the previous piece and the tease for the next. This is the single source of truth all platforms render from.
 
 Pick **one concrete running example** and note it explicitly — every platform and every code snippet must reuse the *same* example so the package feels coordinated.
 
