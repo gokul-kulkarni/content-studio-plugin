@@ -48,7 +48,7 @@ This keeps LinkedIn, Substack, and Medium telling the *same* story instead of dr
 |---|---|---|
 | `explore` | 1 | States assumptions up front, asks clarifying questions, runs an accuracy + framing pass, and locks the thesis spine and master content. The approval gate lives here. Optionally previews the core mental model as an archify diagram. |
 | `write-linkedin` | 2 | Carousel (slide-by-slide) + caption, from the locked content. Posted as a PDF document. |
-| `write-substack` | 2 | Long-form essay in Markdown, native to Substack's reading/email format. |
+| `write-substack` | 2 | Long-form essay in Markdown, native to Substack's reading/email format, plus a `substack-paste.html` with a Copy button and image-upload markers (Substack can't take pasted Markdown). |
 | `write-medium` | 2 | Medium article as clean semantic **HTML** (Medium doesn't render pasted Markdown). |
 | `refine` | 2–4 | Restructures rough drafts, clears confusions, and runs the cross-asset consistency + change-protocol re-sync, including re-rendering stale archify diagrams. |
 | `design-brief` | 3 | Produces a single **Claude Design hand-off artifact**: concise title + description per section (Substack/Medium images) and a slide-by-slide **PDF** brief (LinkedIn). With [archify](https://github.com/tt-a1i/archify) installed, it **renders** every diagram-shaped visual (mental model, flows, timelines, systems) as light/dark PNGs + interactive HTML. |
@@ -131,6 +131,9 @@ Drop any of these in and the matching `*-stats` skill normalizes it into the sha
 - **Series continuity:** if the piece is part of a series, open by referencing the previous post and end by teasing the next.
 - **Consistent visual identity** across all images (shared background, accent, mono labels, byline), shipped as light + dark sets.
 - **Platform image mechanics differ:** Substack images are uploaded manually at each section; Medium images carry over when you copy-paste the rendered HTML; LinkedIn ships a PDF.
+- **Balance the content mix.** Topic proposals are labelled Educate / Storytell / Sell and balanced over the week; short LinkedIn-only posts fill the gap between articles.
+- **Write captions for phones:** the 10-3-1 rule (≤10 words a line, triplets, one quotable closing line), a hook that works alone before "...more", and a comment-keyword or question CTA.
+- **The profile is the landing page:** headline, banner and Featured section convert the reach.
 - **Reach is won in distribution** (timing, cross-posting, canonical URLs), not in hashtags.
 - **Measure, then decide.** Reach and quality are validated by the numbers, not assumed — normalize by reach (engagement rate, read-ratio) so small-audience wins stay visible, and route every finding back to the skill that fixes it.
 

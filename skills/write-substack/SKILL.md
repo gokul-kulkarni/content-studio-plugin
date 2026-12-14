@@ -15,12 +15,21 @@ Turn the **locked master content** for **$ARGUMENTS** into a long-form essay. Su
 - **Change protocol.** If the person asks to change the substance after this exists, don't patch it here — update the master content (**explore**), re-approve, and regenerate all platform assets (**refine** runs the re-sync).
 - **Match the person's voice** — preserve first-person reflection, distinctive phrasing, and their own metaphors.
 
-Save the essay as a Markdown file.
+Save the essay as `substack.md` in the draft folder.
+
+**Also produce `substack-paste.html`.** Substack's editor can't take pasted Markdown, so convert it:
+
+```bash
+python3 <ws>/scripts/md2substack.py <draft-folder>
+```
+
+(`<ws>` is this skill's folder.) The page shows the title and subtitle separately (they go in Substack's own fields), has a **Copy article** button for the body, and puts a yellow marker naming the file to upload wherever an image goes. Hand over the HTML, not the Markdown.
 
 ## Structure
 
 - **Title** (`#`) — the strongest framing of the thesis.
 - **Subtitle** (`####`) — one line naming the specific, non-obvious shift the piece reveals (the curiosity gap).
+- **Say what was tested.** Where the piece asserts how a tool behaves, state what you ran and what you didn't, in a sentence ("I tested the CLI command, not the agent's skill"), using the explore step's tested / not tested notes.
 - **Short hook opening** — 1–2 tight paragraphs dropping the reader into a concrete moment, then a one-line pivot into the body ("Then we started climbing.").
 - **Sectioned body with `##` headers** on every major beat — the single biggest fix for "people lose interest"; headers give the eye landing spots.
 - **Bold lead-ins** for enumerated history or steps, so the section scans even when skimmed (e.g. **"Java — goodbye to the machine."**).
@@ -33,7 +42,7 @@ Save the essay as a Markdown file.
 ## Notes
 
 - Keep it scannable: a reader skimming only the title, subtitle, headers, and bold lead-ins should still get the whole arc.
-- **Images are uploaded manually** into the Substack editor at each section spot — the Markdown references (e.g. `light-assets/2-...png`) are just pointers. Keep Substack light on images (email rendering + deliverability): a shared hero plus a few section diagrams, not one per paragraph. archify diagrams count against that budget.
+- **Images are uploaded manually** into the Substack editor at each yellow marker in `substack-paste.html` — the Markdown references (e.g. `light-assets/2-...png`) are just pointers, and every one must exist before hand-over (**design-brief** ships them). Keep Substack light on images (email rendering + deliverability): a shared hero plus a few section diagrams, not one per paragraph. archify diagrams count against that budget.
 - **Diagrams come from archify.** Where a section's beat is diagram-shaped (and always for the mental model), point at the archify render: `![<takeaway caption>](light-assets/<n>-<slug>.png)` with a one-line italic caption under it. Use the **light** PNG; most Substack reading happens in light-mode email. If the PNG doesn't exist yet, leave the pointer and note that **design-brief** renders it (procedure in its `archify.md`). Diagram labels must use the same running-example terms as the prose around them.
 - The **SEO/meta description, topic categories, launch Note, and posting** all live in the distribute skill — point there once the essay is drafted.
 - For the per-section image specs, use the **design-brief** skill once the content is locked.

@@ -1,11 +1,11 @@
 ---
 name: design-brief
-description: "Design hand-off — after the content is locked, produce ONE artifact a design tool (e.g. Claude Design) can execute: a concise title + description for every section (inline images + a shared hero) for Substack and Medium, and a slide-by-slide PDF brief for LinkedIn. Diagram-shaped visuals (the mental model, progressions, flows, systems, states) are rendered for real with archify when it's installed, as light/dark PNGs plus an interactive HTML. Use whenever someone wants graphics or visuals for their post, a carousel/PDF design spec, a hero/cover image, per-section images, asks 'should I make graphics for this?', or is handing content to a design tool and needs direction. Produces a brief plus rendered diagrams; hero and decorative art stay as a brief for the design tool."
+description: "Design hand-off — after the content is locked, produce ONE artifact a design tool (e.g. Claude Design) can execute: a concise title + description for every section (inline images + a shared hero) for Substack and Medium, and a slide-by-slide PDF brief for LinkedIn. Diagram-shaped visuals (the mental model, progressions, flows, systems, states) are rendered for real with archify when it's installed, as light/dark PNGs plus an interactive HTML. Use whenever someone wants graphics or visuals for their post, a carousel/PDF design spec, a hero/cover image, per-section images, asks 'should I make graphics for this?', or is handing content to a design tool and needs direction. Produces a brief plus every image file, light and dark: rendered diagrams and a generated 1.91:1 hero; only decorative art stays as a brief for the design tool."
 ---
 
 # Design Hand-off Brief
 
-Write a precise, executable brief for the visuals supporting **$ARGUMENTS**, as a **single artifact** the person pastes straight into Claude Design (or any design tool). Output a spec another tool can follow, and **render every diagram-shaped visual with archify** so the design tool only has to make the hero and the decorative art.
+Write a precise, executable brief for the visuals supporting **$ARGUMENTS**, as a **single artifact** the person pastes straight into Claude Design (or any design tool). Output a spec another tool can follow, and **render every diagram-shaped visual with archify** and **generate the hero yourself**, so the design tool only has to make decorative art.
 
 Run this **after the content is locked** (Phase 3). If sections change later, this artifact and its archify renders are stale — regenerate them (**refine** re-renders from each `candidate.json`).
 
@@ -15,6 +15,23 @@ Before you write the brief, follow **[archify.md](archify.md)** in this skill's 
 
 - If archify is installed, render each diagram-shaped row (always including the **mental-model diagram**) and reference the produced files in the brief.
 - If it isn't installed, offer the install command once and fall back to describing those rows in text, as below. Never block on it.
+
+## The hero: generate it, never leave it "to design"
+
+The hero (1.91:1) is part of the hand-off, not a to-do. Write it as an SVG at 1200×628, light and dark, in `diagrams/0-hero/0-hero-light.svg` / `0-hero-dark.svg`, then render each at full intrinsic size (no frame, so no margins):
+
+```bash
+bash <db>/scripts/svg-to-png.sh diagrams/0-hero/0-hero-light.svg light-assets/0-hero.png
+bash <db>/scripts/svg-to-png.sh diagrams/0-hero/0-hero-dark.svg  dark-assets/0-hero.png
+```
+
+- **Layout:** big title text on the left (two or three lines, one in the accent colour, a smaller line under it); cards or a code stack on the right that show the running example.
+- **Full bleed:** the background `rect` fills the whole canvas; no white margins.
+- **No overlap:** open both PNGs and look at them before handing over. Text must not run into the cards or off the edge; shorten or resize until it doesn't.
+
+## Ship every file before hand-over
+
+Every article ships **all** its image assets, light and dark, before it is handed over: the hero plus every row in the image table (and every pre-rendered slide). Finish by listing the files and checking they exist, e.g. `ls light-assets/ dark-assets/` against the table. A missing file is a blocker, not a note in the brief.
 
 ## Principle: fewer graphics, the right ones
 
@@ -40,11 +57,11 @@ These two read as articles, so spec **one image per major section**, plus a shar
 
 | # | Section | Title | Render | Description / files |
 |---|---------|-------|--------|---------------------|
-| 0 | Hero (1.91:1) | … | Claude Design | The whole thesis at a glance. Triples as Substack hero, Substack thumbnail, and the LinkedIn link-preview when cross-posted. |
+| 0 | Hero (1.91:1) | … | generated SVG | ✅ rendered — `light-assets/0-hero.png` / `dark-assets/0-hero.png`. The whole thesis at a glance. Triples as Substack hero, Substack thumbnail, and the LinkedIn link-preview when cross-posted. |
 | 1 | (first section) | … | archify `workflow` | ✅ rendered — `light-assets/1-….png` / `dark-assets/1-….png` · interactive `diagrams/1-…/1-….html` · caption: … |
 | 2 | … | … | Claude Design | … |
 
-For rows that archify rendered, the brief tells the design tool **not to redraw them**; they're final. For rows rendered by the design tool, keep the full description.
+For rows that are already rendered (the hero and archify diagrams), the brief tells the design tool **not to redraw them**; they're final. For rows rendered by the design tool, keep the full description.
 
 - The **hero is 1.91:1**; inline section images are **16:9**.
 - At least one image should be a self-contained **"mental model" diagram** — the core idea drawn so it's screenshot-worthy on its own (that's how the piece gets pulled back onto LinkedIn/X by others). **Render it with archify** when available, and reuse the explore preview's `candidate.json` if one exists. For a contrast, render both states as the same diagram type with matching labels, plus one caption.
@@ -67,3 +84,4 @@ LinkedIn document posts are **PDFs**, so spec the carousel slide by slide:
 - Don't drift the running example — the same example shown in the post must appear in the visuals.
 - Don't hand-redraw or restyle a diagram archify already rendered — edit its `candidate.json` and re-render instead.
 - Don't use archify for the hero or for mood/metaphor art; it draws structure, not illustration.
+- Don't hand over with a hero or any listed image still marked "to design" or missing a light or dark file.

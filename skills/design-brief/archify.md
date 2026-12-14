@@ -101,7 +101,21 @@ For the last argument of `svg-to-png.sh`, choose the frame by where the image go
 | Square post or thumbnail | `square` | 1:1 |
 | Diagram's natural size | *(omit)* | intrinsic |
 
-The script pads the diagram with archify's own background colour, so the frame looks seamless. The 1.91:1 hero is not rendered here; it stays in the design brief.
+With a frame, the script scales the diagram to fill about 92% of it and pads with archify's own background colour, so the frame looks seamless and the diagram isn't left small in the middle. Without a frame it renders the SVG at full intrinsic size. The 1.91:1 hero is a hand-written SVG, not an archify diagram; `SKILL.md` covers it.
+
+### Animated diagrams
+
+`export-svg --animate-flow` only animates `sequence` and `dataflow` diagrams; a `workflow` comes out static. For a looping GIF of a workflow, bake the pulse into frames with `scripts/live-gif.mjs`, rasterise each frame, and join them with ffmpeg:
+
+```bash
+node <db>/scripts/live-gif.mjs $D/<n>-<slug>-light.svg $D/frames
+for f in $D/frames/*.svg; do bash <db>/scripts/svg-to-png.sh "$f" "${f%.svg}.png" section; done
+ffmpeg -y -framerate 12 -i $D/frames/f%02d.png \
+  -vf "scale=1200:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" \
+  -loop 0 light-assets/<n>-<slug>.gif
+```
+
+Repeat with the dark SVG into `dark-assets/`. Substack and Medium take GIF uploads; LinkedIn PDF slides stay PNG.
 
 A non-zero exit from any command is a failure. Follow archify's repair guidance, re-run, and never report a diagram as done without a passing `finalize`.
 

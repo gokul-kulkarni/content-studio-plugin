@@ -54,12 +54,25 @@ Medium has a built-in discovery audience, so reach comes from **curation**, not 
 - **Cross-posting is the real reach lever:** the warm LinkedIn audience converts to Substack subscribers far more than any discovery tag. Treat the assets as one funnel — carousel for discovery, essay/article for depth. When the same piece runs on both Substack and Medium, set the canonical URL to whichever published first so they don't compete in search.
 - **Every discovery post needs an explicit subscribe ask, or the reach leaks.** Large LinkedIn reach with a tiny subscriber gain is the most common failure — impressions that never got invited anywhere. Pair each LinkedIn post with a one-line subscribe CTA and the Substack link *in the first comment*; make the ask concrete ("subscribe for the next one in the series"), not a generic "follow me."
 
+## Calls to action
+
+Prefer a **comment-keyword CTA** ("Comment EXAMPLES and I'll send you the runner") or a **direct question**: comments drive reach. Be honest: only offer what the owner can actually send.
+
+## Profile is the landing page
+
+Reach sends people to the profile; make it convert.
+
+- **Headline:** what you do, who for, how, and a reason to follow.
+- **Banner:** a clear statement, the transformation, and social proof.
+- **Featured:** a landing page, not just viral posts: the newsletter (Substack), the best article, and an offer or lead magnet.
+
 ## Note on assets
 
 By the time you distribute, the visuals should already exist from the **design-brief** hand-off (per-section images for Substack/Medium, the PDF carousel for LinkedIn). Confirm the shared hero is in place — it doubles as the Substack thumbnail and the LinkedIn link-preview.
 
-If diagrams were rendered with archify, check that before posting:
-- every image the posts reference exists in `light-assets/` (and `dark-assets/` if used);
+Check before posting:
+- every image the posts reference, hero included, exists in both `light-assets/` and `dark-assets/`;
+- Substack goes in from `substack-paste.html`, not pasted Markdown;
 - the LinkedIn diagram slides are in the PDF;
 - no diagram is stale against the final text. If one is, run **refine** before posting.
 
