@@ -131,6 +131,9 @@ Drop any of these in and the matching `*-stats` skill normalizes it into the sha
 - **Series continuity:** if the piece is part of a series, open by referencing the previous post and end by teasing the next.
 - **Consistent visual identity** across all images (shared background, accent, mono labels, byline), shipped as light + dark sets.
 - **Platform image mechanics differ:** Substack images are uploaded manually at each section; Medium images carry over when you copy-paste the rendered HTML; LinkedIn ships a PDF.
+- **Balance the content mix.** Topic proposals are labelled Educate / Storytell / Sell and balanced over the week; short LinkedIn-only posts fill the gap between articles.
+- **Write captions for phones:** the 10-3-1 rule (≤10 words a line, triplets, one quotable closing line), a hook that works alone before "...more", and a comment-keyword or question CTA.
+- **The profile is the landing page:** headline, banner and Featured section convert the reach.
 - **Reach is won in distribution** (timing, cross-posting, canonical URLs), not in hashtags.
 - **Measure, then decide.** Reach and quality are validated by the numbers, not assumed — normalize by reach (engagement rate, read-ratio) so small-audience wins stay visible, and route every finding back to the skill that fixes it.
 

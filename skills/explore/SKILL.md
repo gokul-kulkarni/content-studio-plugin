@@ -54,6 +54,16 @@ End with three things:
 
 Pick **one concrete running example** and note it explicitly — every platform and every code snippet must reuse the *same* example so the package feels coordinated.
 
+## Topic proposals: balance the themes
+
+When proposing topics, label each with the theme it serves and keep the mix balanced over a week:
+
+- **Educate** — frameworks, how-tos.
+- **Storytell** — the journey, wins, failures.
+- **Sell** — case studies, soft pitches.
+
+Cadence: the usual suggestion is 4 posts a week; the owner does 2 articles (Tue and Thu). Don't change the article cadence. Fill the gap with short LinkedIn-only posts, themed the same way.
+
 ## Optional: preview the mental model as a diagram
 
 If archify is installed (detection is in the **design-brief** skill's `archify.md`), render **one draft diagram of the core mental model** from the spine and running example. This lets the person judge the visual story at the same moment they judge the words.

@@ -37,11 +37,20 @@ Keep slides to a few short lines; they must be readable on a phone.
 
 The text above the carousel:
 
-- **Hook line** consistent with slide 1.
+- **Hook line** consistent with slide 1. It must work alone: only the first line shows before "...more", so make it a question or a surprising number.
 - **2–4 short prose paragraphs** expanding the arc (single-sentence paragraphs and line breaks read well in-feed).
 - **"Swipe through 👇"** to point at the deck.
 - **CTA to the long-form** ("Full essay on Substack — link in the comments") and an **open question** to invite replies.
+- **Prefer a comment-keyword CTA or a direct question** ("Comment EXAMPLES and I'll send you the runner"), because comments drive reach. Only offer what the owner can actually send.
 - **4–5 specific hashtags**, no stuffing.
+
+## The 10-3-1 rule
+
+- **10** — no more than 10 words per line. Readers are on phones; long lines look like homework, short lines keep them reading.
+- **3** — use emotional or concrete words in threes: "stressed, broken and burned out" beats "having a hard time".
+- **1** — end on one short, punchy line that sums up the whole post: the line people quote back in comments.
+
+**Self-check before handing over:** count the words in each line (none over 10), find the triplet, find the closing line, and confirm the first line works alone before "...more".
 
 ## Caption hygiene (this is where reach is won or lost)
 
