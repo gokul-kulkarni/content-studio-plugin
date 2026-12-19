@@ -39,6 +39,15 @@ python3 <ws>/scripts/md2substack.py <draft-folder>
 - **At least one link out + a subscribe ask.** An essay with zero links is a dead funnel step — it can't send readers to the Medium deep-dive, the previous post in the series, or anywhere that compounds. Place one relevant inline link where it's genuinely useful (not a footer dump), and end with a one-line subscribe ask. *Rationale: real Substack data showed 0% click-through across every post that shipped without a link — the single biggest fixable outreach leak.*
 - **Series continuity** — if part of a series, open by recalling where the previous piece left off and close by teasing the next (link the previous post — that's also a natural inline link).
 
+## Fact-check before hand-over
+
+Do this pass last, once the word count is final:
+
+- **Check every claim against its linked source.** Open the link and find the sentence that supports it. Fix or cut anything the source doesn't say.
+- **Check quotes for dropped qualifiers.** A quote that omits "given a correct trusted base", "in our tests" or "under these conditions" misstates the source. Quote the qualifier or paraphrase.
+- **Check the word count** against the target set in explore. Count the body and fix the draft if it's outside the range; don't hand it over with a note.
+- Report what was checked, including claims you couldn't verify.
+
 ## Notes
 
 - Keep it scannable: a reader skimming only the title, subtitle, headers, and bold lead-ins should still get the whole arc.

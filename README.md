@@ -24,7 +24,7 @@ This keeps LinkedIn, Substack, and Medium telling the *same* story instead of dr
                    write-linkedin · write-substack · write-medium           │
                                                                              │
  3. design-brief → one design hand-off artifact for Claude Design:           │
-                   per-section images (Substack/Medium) + PDF slides (LinkedIn)
+                   per-section images (Substack/Medium) + GIF (LinkedIn)
                                                                              │
  4. distribute   → timing, tags, SEO, launch Note, canonical cross-posting   │
                                                                              │
@@ -47,12 +47,12 @@ This keeps LinkedIn, Substack, and Medium telling the *same* story instead of dr
 | Skill | Phase | Does |
 |---|---|---|
 | `explore` | 1 | States assumptions up front, asks clarifying questions, runs an accuracy + framing pass, and locks the thesis spine and master content. The approval gate lives here. Optionally previews the core mental model as an archify diagram. |
-| `write-linkedin` | 2 | Carousel (slide-by-slide) + caption, from the locked content. Posted as a PDF document. |
+| `write-linkedin` | 2 | Looping animated **GIF** of the key diagram (uploaded as an image) + caption, first comment, reshare message and LinkedIn-groups message, from the locked content. The PDF carousel is an optional alternative. |
 | `write-substack` | 2 | Long-form essay in Markdown, native to Substack's reading/email format, plus a `substack-paste.html` with a Copy button and image-upload markers (Substack can't take pasted Markdown). |
 | `write-medium` | 2 | Medium article as clean semantic **HTML** (Medium doesn't render pasted Markdown). |
 | `refine` | 2–4 | Restructures rough drafts, clears confusions, and runs the cross-asset consistency + change-protocol re-sync, including re-rendering stale archify diagrams. |
-| `design-brief` | 3 | Produces a single **Claude Design hand-off artifact**: concise title + description per section (Substack/Medium images) and a slide-by-slide **PDF** brief (LinkedIn). With [archify](https://github.com/tt-a1i/archify) installed, it **renders** every diagram-shaped visual (mental model, flows, timelines, systems) as light/dark PNGs + interactive HTML. |
-| `distribute` | 4 | Posting timing, hashtags/tags, SEO description, Substack launch Note, Medium Boost/publications, canonical cross-posting, link hygiene. |
+| `design-brief` | 3 | Produces a single **Claude Design hand-off artifact**: concise title + description per section (Substack/Medium images) and a slide-by-slide **PDF** brief when a LinkedIn carousel is wanted. With [archify](https://github.com/tt-a1i/archify) installed, it **renders** every diagram-shaped visual (mental model, flows, timelines, systems) as light/dark PNGs + interactive HTML. |
+| `distribute` | 4 | Posting timing, weekly cadence (Lara Acosta's 60-day blueprint), reshare and groups timing, hashtags/tags, SEO description, Substack launch Note, Medium Boost/publications, canonical cross-posting, link hygiene. |
 | `substack-stats` | 5 | Subscribers (free+paid), open rate, growth, and per-post views/opens/clicks/reactions/comments. Parses the Substack export ZIP / Stats export (+ optional public fetch). |
 | `medium-stats` | 5 | Per-post views, reads, read-ratio, and claps. Parses the GraphQL stats response / Stats export (+ public RSS inventory). |
 | `linkedin-stats` | 5 | Per-post impressions/reactions/comments, follower growth, and audience demographics. Parses the native Analytics XLSX export. |
@@ -106,7 +106,7 @@ Without archify, nothing breaks: the skills fall back to the text design brief. 
 `design-brief` outputs one artifact you paste straight into **Claude Design**:
 
 - **Substack & Medium** → a concise **title + description for every section** (one inline image per section, plus a shared 1.91:1 hero). Generated as light + dark variants.
-- **LinkedIn** → a **slide-by-slide PDF carousel brief** (LinkedIn document posts are PDFs).
+- **LinkedIn** → a looping **GIF** of the key diagram by default (uploaded as an image), or a **slide-by-slide PDF carousel brief** on request.
 - A **shared visual identity** block (background, single accent, card style, mono labels, byline, aspect ratios) stated once so every image matches.
 - **Diagrams rendered by archify** (when installed). The mental model and any flow, timeline, system or state beat are rendered to `light-assets/` / `dark-assets/` PNGs (16:9 for articles, 4:5 for carousel slides), with the editable source in `diagrams/<n>-<slug>/candidate.json`. The design tool only makes the hero and decorative art.
 
@@ -130,10 +130,13 @@ Drop any of these in and the matching `*-stats` skill normalizes it into the sha
 - **One concrete running example**, kept identical across every code snippet and every platform.
 - **Series continuity:** if the piece is part of a series, open by referencing the previous post and end by teasing the next.
 - **Consistent visual identity** across all images (shared background, accent, mono labels, byline), shipped as light + dark sets.
-- **Platform image mechanics differ:** Substack images are uploaded manually at each section; Medium images carry over when you copy-paste the rendered HTML; LinkedIn ships a PDF.
+- **Platform image mechanics differ:** Substack images are uploaded manually at each section; Medium images carry over when you copy-paste the rendered HTML; LinkedIn ships a looping GIF (or a PDF carousel).
 - **Balance the content mix.** Topic proposals are labelled Educate / Storytell / Sell and balanced over the week; short LinkedIn-only posts fill the gap between articles.
 - **Write captions for phones:** the 10-3-1 rule (≤10 words a line, triplets, one quotable closing line), a hook that works alone before "...more", and a comment-keyword or question CTA.
 - **The profile is the landing page:** headline, banner and Featured section convert the reach.
+- **Animated GIF beats the PDF carousel:** a GIF animates in the feed without being video; carousels got little traction.
+- **Fact-check before hand-over:** every claim against its source, no dropped qualifiers, word count inside the target.
+- **Diagram labels use only words the article explains.**
 - **Reach is won in distribution** (timing, cross-posting, canonical URLs), not in hashtags.
 - **Measure, then decide.** Reach and quality are validated by the numbers, not assumed — normalize by reach (engagement rate, read-ratio) so small-audience wins stay visible, and route every finding back to the skill that fixes it.
 

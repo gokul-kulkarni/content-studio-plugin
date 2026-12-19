@@ -21,7 +21,7 @@ Best-time consensus (verify with a quick web search, as it drifts yearly):
 
 If the person is ready *now*: before the target window → wait for it; in/near it → post now rather than chase a perfect hour; late-night dead zone → roll to the next strong day.
 
-Substack is **not** bound to this window — it's email-driven and evergreen. Publish the essay first, then post the LinkedIn carousel a few hours later linking to it.
+Substack is **not** bound to this window — it's email-driven and evergreen. Publish the essay first, then post the LinkedIn GIF (or carousel) a few hours later, with the link in the first comment.
 
 ## SEO / meta description
 
@@ -51,8 +51,28 @@ Medium has a built-in discovery audience, so reach comes from **curation**, not 
 
 - **Strip tracking params** (`?utm_...`, `?r=...`, share flags) for a clean preview.
 - **Put external links in the first comment**, not the LinkedIn post body, which suppresses reach. A framed first comment ("Wrote the long version here, where I get into [the spicy bit] 👇") beats a bare URL.
-- **Cross-posting is the real reach lever:** the warm LinkedIn audience converts to Substack subscribers far more than any discovery tag. Treat the assets as one funnel — carousel for discovery, essay/article for depth. When the same piece runs on both Substack and Medium, set the canonical URL to whichever published first so they don't compete in search.
+- **Cross-posting is the real reach lever:** the warm LinkedIn audience converts to Substack subscribers far more than any discovery tag. Treat the assets as one funnel — the GIF post for discovery, essay/article for depth. When the same piece runs on both Substack and Medium, set the canonical URL to whichever published first so they don't compete in search.
 - **Every discovery post needs an explicit subscribe ask, or the reach leaks.** Large LinkedIn reach with a tiny subscriber gain is the most common failure — impressions that never got invited anywhere. Pair each LinkedIn post with a one-line subscribe CTA and the Substack link *in the first comment*; make the ask concrete ("subscribe for the next one in the series"), not a generic "follow me."
+
+## Reshare and groups
+
+Two companion messages come from **write-linkedin**:
+
+- **Reshare**, 3–5 days after the first post, on a day the person can reply for ~90 minutes. A new angle, not a repeat.
+- **LinkedIn groups**, pasted into 2–3 relevant groups after the main post has settled. Check each group's rules on links first.
+
+## Weekly cadence (Lara Acosta's 60-day blueprint)
+
+Each week has 4 posts mixed across **Educate, Storytell and Sell**:
+
+| Day | Post |
+|---|---|
+| Mon | Short Storytell post |
+| Tue | Article + its GIF post |
+| Thu | Article + its GIF post |
+| Fri | Short Educate post |
+
+Keep the Sell posts few, and point them at the Featured offer.
 
 ## Calls to action
 
@@ -68,12 +88,12 @@ Reach sends people to the profile; make it convert.
 
 ## Note on assets
 
-By the time you distribute, the visuals should already exist from the **design-brief** hand-off (per-section images for Substack/Medium, the PDF carousel for LinkedIn). Confirm the shared hero is in place — it doubles as the Substack thumbnail and the LinkedIn link-preview.
+By the time you distribute, the visuals should already exist from the **design-brief** hand-off (per-section images for Substack/Medium, the animated GIF for LinkedIn, or the PDF carousel if one was asked for). Confirm the shared hero is in place — it doubles as the Substack thumbnail and the LinkedIn link-preview.
 
 Check before posting:
 - every image the posts reference, hero included, exists in both `light-assets/` and `dark-assets/`;
 - Substack goes in from `substack-paste.html`, not pasted Markdown;
-- the LinkedIn diagram slides are in the PDF;
+- the LinkedIn GIF exists at `light-assets/<n>-<slug>.gif`, loops, and is under LinkedIn's size limits (or, for a carousel, the diagram slides are in the PDF);
 - no diagram is stale against the final text. If one is, run **refine** before posting.
 
 The interactive `diagrams/<n>-<slug>/<n>-<slug>.html` is a standalone file. If you host it somewhere public, it makes a good "explore the full diagram" link in the Medium article or in a LinkedIn first comment. It's optional, and the usual link hygiene applies.
