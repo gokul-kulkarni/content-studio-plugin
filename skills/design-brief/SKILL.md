@@ -35,7 +35,7 @@ Every article ships **all** its image assets, light and dark, before it is hande
 
 ## Principle: fewer graphics, the right ones
 
-LinkedIn is the visual platform (the carousel *is* the content, shipped as a PDF). Substack is reading-and-email — image-heavy emails render poorly and hurt deliverability, so keep it lean. Medium rewards a strong hero plus a few section images. Spec what does a job; don't decorate.
+LinkedIn is the visual platform; its default asset is a looping GIF of the key diagram (built with the recipe in `archify.md`, no design tool needed), and the PDF carousel is optional. Substack is reading-and-email — image-heavy emails render poorly and hurt deliverability, so keep it lean. Medium rewards a strong hero plus a few section images. Spec what does a job; don't decorate.
 
 ## Shared visual identity (state once, applies to every asset)
 
@@ -67,9 +67,11 @@ For rows that are already rendered (the hero and archify diagrams), the brief te
 - At least one image should be a self-contained **"mental model" diagram** — the core idea drawn so it's screenshot-worthy on its own (that's how the piece gets pulled back onto LinkedIn/X by others). **Render it with archify** when available, and reuse the explore preview's `candidate.json` if one exists. For a contrast, render both states as the same diagram type with matching labels, plus one caption.
 - Note placement: **Substack images are uploaded manually** at each section; **Medium images carry over** when the rendered HTML is copy-pasted (paths resolving next to the file).
 
-## Part B — LinkedIn: slide-by-slide PDF brief
+## Part B — LinkedIn: GIF by default, PDF carousel optional
 
-LinkedIn document posts are **PDFs**, so spec the carousel slide by slide:
+**Default:** the GIF of the article's key diagram. Render it per the *Animated diagrams* recipe in `archify.md` and list it in the report. **write-linkedin** covers the size limits and caption. Write the carousel brief below only when the person asks for a carousel.
+
+**Carousel:** LinkedIn document posts are **PDFs**, so spec the carousel slide by slide:
 
 - **Format** — portrait 4:5 (1080×1350) or square 1:1; one accent reserved for the story's hero element; build slides share a motif; the **turn/payoff slide breaks that rhythm**; readable on a phone.
 - **Per slide** — give the slide's role (hook / build / insight / turn / mental-model / where-it-goes / CTA), the exact text, and a one-line visual direction.

@@ -55,6 +55,7 @@ While archify is being used inside content-studio:
 - **Same running example.** Node labels, event titles and actors use the exact running example and terms from the locked master content, so the diagram and the prose match word for word.
 - **Short labels.** They must survive at feed and email size. Put the explanation in the caption, not the boxes.
 - **Tone.** archify colours by semantic `kind` (for example a timeline `alert` is red). For a positive or evolutionary framing, avoid alert/error/failure kinds and use neutral or "change"/"recovery"-style kinds, so nothing reads as a warning. This mirrors design-brief's "no warning aesthetics" rule.
+- **Only words the article explains.** Every label must be a term the article text itself defines or uses in its running example. No internal jargon ("backend", "front end", "orchestrator") unless the text explains it. Before rendering, list the labels and check each against the article; reword any a first-time reader would have to look up.
 - **One idea per diagram.** If a diagram needs a legend paragraph to make sense, split it or simplify it.
 - **Portrait slides.** For a LinkedIn 4:5 slide, author a top-down layout (a vertical workflow, a tree or a narrow lifecycle). A wide left-to-right diagram leaves most of a portrait frame empty.
 
@@ -115,7 +116,18 @@ ffmpeg -y -framerate 12 -i $D/frames/f%02d.png \
   -loop 0 light-assets/<n>-<slug>.gif
 ```
 
-Repeat with the dark SVG into `dark-assets/`. Substack and Medium take GIF uploads; LinkedIn PDF slides stay PNG.
+Repeat with the dark SVG into `dark-assets/`. Substack and Medium take GIF uploads. LinkedIn takes a GIF uploaded as an image, and it is the default LinkedIn post (see **write-linkedin**); LinkedIn PDF slides stay PNG.
+
+For the LinkedIn GIF, rasterise the frames with the `square` frame (1:1) and scale to 1200×1200, or use the `slide` frame (4:5) and scale to 1080×1350:
+
+```bash
+for f in $D/frames/*.svg; do bash <db>/scripts/svg-to-png.sh "$f" "${f%.svg}.png" square; done
+ffmpeg -y -framerate 12 -i $D/frames/f%02d.png \
+  -vf "scale=1200:1200:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" \
+  -loop 0 light-assets/<n>-<slug>-linkedin.gif
+```
+
+LinkedIn's limits are 100 MB, 36 megapixels and, for a GIF, 500 frames or 36,152,320 pixels ([source](https://www.linkedin.com/help/linkedin/answer/a564109)). Twelve frames at 1200×1200 is about 17 million pixels. Check with `ls -l` and `ffprobe -count_frames`.
 
 A non-zero exit from any command is a failure. Follow archify's repair guidance, re-run, and never report a diagram as done without a passing `finalize`.
 

@@ -1,11 +1,11 @@
 ---
 name: write-linkedin
-description: "Writing phase for LinkedIn — draft a publish-ready carousel (slide-by-slide) and the caption that goes above it, from the LOCKED master content. Use whenever someone wants to write a LinkedIn post or carousel, a document/PDF post, or turn a finalized idea into LinkedIn content. LinkedIn is the visual, algorithm-timed channel; the carousel ships as a PDF document. Do not run until the content is locked and approved (see explore); if the framing isn't locked yet, sharpen it first with explore."
+description: "Writing phase for LinkedIn — draft a publish-ready post from the LOCKED master content: by default a looping animated GIF (the article's key diagram, uploaded as an image) plus the caption for it, a reshare message and a LinkedIn-groups message; a slide-by-slide PDF carousel is the optional alternative. Use whenever someone wants to write a LinkedIn post, GIF post, carousel or document/PDF post, or turn a finalized idea into LinkedIn content. LinkedIn is the visual, algorithm-timed channel. Do not run until the content is locked and approved (see explore); if the framing isn't locked yet, sharpen it first with explore."
 ---
 
 # Write — LinkedIn
 
-Turn the **locked master content** for **$ARGUMENTS** into a LinkedIn carousel and caption. LinkedIn is the *visual* channel — the carousel is the content, posted as a **PDF document**, and a design tool polishes it afterward, so deliver clean slide-by-slide text plus a short design note.
+Turn the **locked master content** for **$ARGUMENTS** into a LinkedIn post. LinkedIn is the *visual* channel. The default is a **looping animated GIF** of the article's key diagram, uploaded as an image, plus a caption written for it. The owner's PDF carousels got little traction, while a GIF animates in the feed without being video. The **PDF carousel** stays available as an optional alternative (below); a design tool polishes it afterward, so deliver clean slide-by-slide text plus a short design note.
 
 ## Preconditions & change protocol (read first)
 
@@ -15,11 +15,32 @@ Turn the **locked master content** for **$ARGUMENTS** into a LinkedIn carousel a
 - **Change protocol.** If the person asks to change the substance after this exists, don't patch it here — update the master content (**explore**), re-approve, and regenerate all platform assets (**refine** runs the re-sync).
 - **Match the person's voice** — preserve their phrasing and any strong line they already wrote.
 
-Save the output as a Markdown file so it can go straight to a design tool. The slides themselves get exported as a **PDF** for the LinkedIn document post — the LinkedIn portion of the **design-brief** artifact specifies that PDF slide-by-slide.
+**Outputs:** the GIF (`light-assets/<n>-<slug>.gif`), the caption, the first comment, the reshare message and the groups message, saved in one Markdown file. Only if the person asks for the carousel: the slide-by-slide text, whose PDF export the **design-brief** artifact specifies.
+
+## The GIF post (default)
+
+1. **Source:** the article's key archify diagram, usually the mental-model `workflow`. If archify isn't installed, say so in one line and fall back to the carousel.
+2. **Build it** with the recipe in the **design-brief** skill's `archify.md` (*Animated diagrams*): `scripts/live-gif.mjs` for the frames, `scripts/svg-to-png.sh` with the `square` frame (1:1) or the `slide` frame (4:5) for each frame, then ffmpeg. Output about **1200×1200** or **1080×1350**, 12 frames, looping (`-loop 0`).
+3. **Size:** LinkedIn's [Media file types](https://www.linkedin.com/help/linkedin/answer/a564109) page says a file cannot exceed **100 MB**, images are capped at **36 megapixels**, and a GIF is limited to **500 frames or 36,152,320 pixels**. A 12-frame 1200×1200 GIF is about 17 million pixels, and a simple diagram came out around 35 KB when tested. Check the file size and frame count anyway. Third-party guides quote older, lower limits (5 MB on mobile), so treat 5 MB as a safe ceiling.
+4. **Look at it** before handing over: labels readable at phone size, the pulse loops cleanly, and every label uses words the article explains (see `archify.md`).
+5. **Upload** it as an image, not as video or a document.
+
+**The caption for the GIF** follows *The caption* below, with these changes: the hook line names what the diagram shows, "Swipe through 👇" becomes a line about the motion ("Watch the flow once, then the argument makes sense"), and the long-form link goes in the **first comment**, never the body.
+
+## Companion pieces
+
+- **Reshare message** (3–5 days later): two or three short lines that reshare the post with a new angle, not a repeat. Lead with one result, reaction or question from the first run, then the same first-comment link. Keep the 10-3-1 rules.
+- **LinkedIn groups message:** ready to paste into 2–3 relevant groups. Written as a contribution first: a one-line takeaway, the GIF, then "full write-up: <clean link>". No hashtags, no hard sell, and check each group's rules first, since some ban links or self-promotion.
+
+## Weekly mix (60-day blueprint)
+
+Based on Lara Acosta's 60-day blueprint. Each week is 4 posts across Educate, Storytell and Sell. The article's GIF post is one of them; the **distribute** skill has the cadence and the profile setup.
+
+## The carousel (optional alternative, ≈8–11 slides)
 
 ## The carousel (≈8–11 slides)
 
-Uploaded as a PDF "document" post.
+Use it when the person asks for slides, or when the idea is a long sequence that one diagram can't hold. Uploaded as a PDF "document" post.
 
 1. **Hook** — one sharp claim that opens a question, plus "→" to pull the swipe. Tease the payoff; don't spoil it. Avoid any framing that contradicts the thesis.
 2. **Build slides** — one idea each, walking the argument; give each a bold lead-in label so the deck scans at a glance.
@@ -31,7 +52,7 @@ Uploaded as a PDF "document" post.
 
 Keep slides to a few short lines; they must be readable on a phone.
 
-**Design note to include for the design tool:** slide count; which slides are **pre-rendered archify diagrams** (place as-is, don't redraw); one accent color reserved for the hero element of the story; consistent neutrals elsewhere; build slides share a motif; the turn slide breaks that rhythm. If the framing is positive/evolutionary, explicitly say "no warning aesthetics (red, cracks, alert icons)." For the full slide-by-slide PDF spec, use the **design-brief** skill.
+**Design note to include for the design tool:** for the GIF, the archify diagram is rendered, not designed, so only the carousel needs a design note. For a carousel: slide count; which slides are **pre-rendered archify diagrams** (place as-is, don't redraw); one accent color reserved for the hero element of the story; consistent neutrals elsewhere; build slides share a motif; the turn slide breaks that rhythm. If the framing is positive/evolutionary, explicitly say "no warning aesthetics (red, cracks, alert icons)." For the full slide-by-slide PDF spec, use the **design-brief** skill.
 
 ## The caption
 

@@ -56,6 +56,15 @@ Wrap it in a minimal `<html><body>…</body></html>` document so it opens and re
 
 After import, confirm the title and subtitle landed as Medium's title/kicker, and replace any image placeholders with real uploads.
 
+## Fact-check before hand-over
+
+Do this pass last, once the word count is final:
+
+- **Check every claim against its linked source.** Open the link and find the sentence that supports it. Fix or cut anything the source doesn't say.
+- **Check quotes for dropped qualifiers.** A quote that omits "given a correct trusted base", "in our tests" or "under these conditions" misstates the source. Quote the qualifier or paraphrase.
+- **Check the word count** against the target set in explore. Count the body and fix the draft if it's outside the range; don't hand it over with a note.
+- Report what was checked, including claims you couldn't verify.
+
 ## Publishing levers (hand off to distribute)
 
 Tags, choosing a publication, the Boost/curation angle, the member paywall and Friend Links, and the **canonical-URL import** (essential if the piece is already on Substack) all live in the **distribute** skill. Draft the article here, then go there to publish it for reach. For the feature image and inline section images, use the **design-brief** skill, which renders the diagram ones with archify.
