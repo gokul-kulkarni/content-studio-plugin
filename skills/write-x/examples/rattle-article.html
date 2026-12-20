@@ -5,7 +5,7 @@
 <p>As AI writes more of it, that assumption is breaking. The code arrives faster than anyone can read it.</p>
 <p>Earlier in this series I said <a href="https://gokulkulkarni.substack.com/p/stop-reading-ais-code">stop reading AI's code</a> line by line, and <a href="https://gokulkulkarni.substack.com/p/your-ai-passed-the-tests-did-it-pass">run the examples you approved</a> instead. This week Anthropic published a research project that goes one step further: code that comes with a proof.</p>
 <p>It's worth understanding, even if you never use it. It shows where code review is going.</p>
-<h3>Three ways to check code</h3>
+<h2>Three ways to check code</h2>
 <p>Take one small TypeScript function:</p>
 <figure><img src="dark-assets/code-1.png" alt="The TypeScript getItem function, with no index check"></figure>
 <p>There are three ways to check it.</p>
@@ -19,7 +19,7 @@
 <li><strong>Proofs</strong> check the answer for every input the rule allows.</li>
 </ul>
 <p>Notice the last part: <em>the rule allows</em>. A proof only shows the code keeps its promise. If the promise is wrong, the proof doesn't help.</p>
-<h3>Who checks the index?</h3>
+<h2>Who checks the index?</h2>
 <p>In Java, list.get(5) on a two-item list <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html#get(int">throws an IndexOutOfBoundsException</a>). The list checks the index every time the code runs. You only find the mistake when the program is already running.</p>
 <p>Anthropic's research language, <a href="https://github.com/anthropics/rattle">Rattle</a>, flips this. Here is <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/vec/vec/src/lib.rt">its version</a> of the same lookup, slightly shortened:</p>
 <figure><img src="dark-assets/code-2.png" alt="Rattle at() with its requires (the rule) and ensures (the promise)"></figure>
@@ -31,7 +31,7 @@
 <p>The function itself does no check. Instead, <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts">every place that calls it must prove</a> the index is valid. The proofs are checked when the program is built, and the build fails if any is missing. Nothing checks it while the program runs, because nothing needs to.</p>
 <p>Think of a ticket checked once at the station gate, instead of at every carriage.</p>
 <p>Rattle does the same for <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#operators-need-proofs">everyday operations</a>. Adding two numbers needs a proof that the result doesn't overflow. Reading a[i] needs a proof that i is in range.</p>
-<h3>How it works, compared with Java</h3>
+<h2>How it works, compared with Java</h2>
 <p>You already know how Java runs your code:</p>
 <ol>
 <li>You write a .java file.</li>
@@ -55,7 +55,7 @@
 <p>Who writes them? Not necessarily you. For most everyday code, the compiler <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs">works out the reasoning about memory itself</a> and hands you a list of what's left to prove. Some of that can be proved automatically. Anthropic <a href="https://github.com/anthropics/rattle">expects AI models to help</a> write the rest, and <a href="https://github.com/anthropics/rattle/blob/main/antt/README.md">AnTT was designed</a> for projects where agents write most of the code.</p>
 <p>The proofs can come from an AI because a machine checks them. The rules are different. Nothing can check that a rule asks for the right thing. That's why a person should write the rules, or at least approve them.</p>
 <figure><img src="dark-assets/2-who-does-what.gif" alt="A person reviews the rules and assumptions. AI can write the code and proofs. A machine checks them."><figcaption>A person reviews the rules and assumptions. AI can write the code and proofs. A machine checks them.</figcaption></figure>
-<h3>What the reviewer does now</h3>
+<h2>What the reviewer does now</h2>
 <p>Here's the key idea. Anthropic's <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">notes</a> say that, as long as its trusted parts are correct, you can trust a checked program "without reading its proofs, even if their author is careless or looking for a shortcut."</p>
 <p>So the author can be an AI in a hurry. You don't read the proof. A machine checks it.</p>
 <p>What do you read instead? The <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#setting-up-a-crate">guide</a> says: the rules and promises, not the code.</p>
@@ -69,11 +69,11 @@
 <p>The rules still contain choices only a person can judge. The zlib promise <a href="https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/README.md">lets the code report "buffer too small"</a> for a broken file, instead of always saying "invalid file". Is that okay for your users? No proof can answer that. That's the reviewer's job now.</p>
 <blockquote>Don't review how it works. Review what it promises, and what it assumes.</blockquote>
 <p>Assumptions matter too. A program can lean on facts nobody proved, such as how outside C code behaves. Rattle lists them, and Anthropic warns that <a href="https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md">one false assumption breaks every guarantee</a>. Reading that list is part of the review.</p>
-<h3>The strongest objection</h3>
+<h2>The strongest objection</h2>
 <p>"You haven't removed the bug. You've moved it into the rules. And the rules are written in a language most of us can't read."</p>
 <p>That's fair. Anthropic agrees that making the rules readable for normal developers is <a href="https://github.com/anthropics/rattle#open-questions">still an open question</a>.</p>
 <p>My answer: one short, simple rulebook that covers many fast versions is still easier to check than every version. But only if people can read the rulebook. Today, often they can't.</p>
-<h3>What it can't do yet</h3>
+<h2>What it can't do yet</h2>
 <ul>
 <li><strong>It's a research preview.</strong> Anthropic says it's <a href="https://github.com/anthropics/rattle">not maintained and not security audited</a>, with known holes. Don't use it in production.</li>
 <li><strong>One step is trusted.</strong> Turning your code into MIR <a href="https://github.com/anthropics/rattle#overview">isn't proven</a>.</li>
@@ -82,10 +82,10 @@
 <li><strong>The speed numbers are Anthropic's own.</strong> They're <a href="https://github.com/anthropics/rattle#demos">marked preliminary</a>, including the claim that their zlib decompresses files about 1.5x as fast as libdeflate.</li>
 <li><strong>It only runs on x86-64 Linux.</strong> And how a JavaScript, Java or .NET team could adopt it bit by bit is <a href="https://github.com/anthropics/rattle#open-questions">still unsolved</a>.</li>
 </ul>
-<h3>Where this leaves TypeScript and Java teams</h3>
+<h2>Where this leaves TypeScript and Java teams</h2>
 <p>You can't use Rattle on your project next sprint.</p>
 <p>The habit, though, works today. A type is a small promise. An approved example is a promise about one input. A comment that says "index must be less than length" is a promise no tool checks yet. But a reviewer can read it in ten seconds, and spot when it's wrong.</p>
-<h3>On Monday</h3>
+<h2>On Monday</h2>
 <p>Before you ask an agent to write a function, write two sentences:</p>
 <ol>
 <li><strong>Before:</strong> what must be true when it's called. ("items is not empty. pageSize is between 1 and 100.")</li>

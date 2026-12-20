@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "skills/write-x/examples/rattle-article.html"
+        ],
+        "createdAt": "2026-12-20T04:24:05.945Z",
+        "reason": "agent decision: unstyled paste-ready HTML fixture; X's editor applies its own type scale, so size steps in the file are meaningless"
+      }
+    ]
+  }
+}
