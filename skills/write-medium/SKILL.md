@@ -45,8 +45,10 @@ Produce a clean, semantic HTML file. Use plain content tags only — no CSS, no 
 - `<blockquote>` — the **pull quote**.
 - `<ul>` / `<ol>` + `<li>` — lists (and the listicle structure).
 - `<pre><code>` — code blocks (escape `<`, `>`, `&` inside them).
-- `<figure><img src="..."><figcaption>…</figcaption></figure>` — the feature image and any inline images. For diagram-shaped sections (and always the mental model), use the archify render: `<figure><img src="light-assets/<n>-<slug>.png" alt="…"><figcaption>takeaway in one line</figcaption></figure>`. Use the 16:9 `section` frame, see the **design-brief** skill's `archify.md`. The relative path keeps the image when the rendered HTML is pasted into Medium. If the PNG doesn't exist yet, keep the `<figure>` placeholder and note that **design-brief** renders it.
+- `<figure><img src="..."><figcaption>…</figcaption></figure>` — the feature image and any inline images. For diagram-shaped sections (and always the mental model), use the archify render: `<figure><img src="dark-assets/<n>-<slug>.gif" alt="…"><figcaption>takeaway in one line</figcaption></figure>`. Images are cropped to content (no fixed frame); see the **design-brief** skill's `archify.md`. The relative path keeps the image when the rendered HTML is pasted into Medium. If the PNG doesn't exist yet, keep the `<figure>` placeholder and note that **design-brief** renders it.
 - `<a href="...">` for links, `<strong>` / `<em>` for emphasis.
+
+Medium accepts GIFs inline: point every image at its **GIF** (PNG of the same name is the fallback). Images are **dark by default** on Medium; keep light versions in `light-assets/`. Files go in `medium/` with its own `light-assets/` and `dark-assets/`.
 
 Wrap it in a minimal `<html><body>…</body></html>` document so it opens and renders in a browser.
 

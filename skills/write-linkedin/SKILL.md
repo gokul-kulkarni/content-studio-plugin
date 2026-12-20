@@ -15,7 +15,7 @@ Turn the **locked master content** for **$ARGUMENTS** into a LinkedIn post. Link
 - **Change protocol.** If the person asks to change the substance after this exists, don't patch it here — update the master content (**explore**), re-approve, and regenerate all platform assets (**refine** runs the re-sync).
 - **Match the person's voice** — preserve their phrasing and any strong line they already wrote.
 
-**Outputs:** the GIF (`light-assets/<n>-<slug>.gif`), the caption, the first comment, the reshare message and the groups message, saved in one Markdown file. Only if the person asks for the carousel: the slide-by-slide text, whose PDF export the **design-brief** artifact specifies.
+**Outputs** (in `linkedin/`, with its own `light-assets/` and `dark-assets/`; dark by default): the GIF (`dark-assets/<n>-<slug>.gif`, animating the article's own main flow, e.g. the two pipelines compared), the caption, the first comment, the reshare message and the groups message, saved in one Markdown file. Only if the person asks for the carousel: the slide-by-slide text, whose PDF export the **design-brief** artifact specifies.
 
 ## The GIF post (default)
 

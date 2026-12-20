@@ -29,7 +29,9 @@ Substack's description field doubles as the meta description *and* the social-sh
 
 ## Hashtags and topics
 
+- **Hashtags on every platform, every time.** A draft with none gets flagged.
 - **LinkedIn:** 4–5 specific hashtags in the caption. No stuffing.
+- **X:** two on the first post, up to three on the last, few on any other. Never a wall of tags.
 - **Substack:** body hashtags do almost nothing — discovery runs on subscriptions, recommendations, search, and **Notes**. The real levers: set the post's **topic categories** in settings, and post a **Note** announcing the essay (3–5 tags behave like real hashtags there).
 
 ## Substack launch Note
@@ -46,6 +48,16 @@ Medium has a built-in discovery audience, so reach comes from **curation**, not 
 - **Paywall + Friend Links.** Member-only stories earn from member read time (Partner Program). If the story is paywalled, generate a **Friend Link** so your LinkedIn/Substack audience can read it free — share that link off-platform, not the bare paywalled URL.
 - **Canonical URL for cross-posts.** If the piece already lives on Substack (or anywhere), use Medium's **"Import a story"** tool so the canonical URL points back to the original. This avoids duplicate-content SEO penalties. Decide up front which platform is canonical — usually wherever it was published first.
 - **Cadence:** 2–3 quality pieces a week on a steady schedule beats sporadic bursts; consistency aids the recommendation engine.
+
+## X distribution
+
+X is the last stop in the cross-posting order, because the Article and the thread link back:
+
+1. Substack essay first (canonical).
+2. Medium (import with canonical), then the LinkedIn GIF post a few hours later.
+3. X: the thread and, for Premium accounts, the X Article (from the Medium version), then the post that shares the Article. See **write-x**.
+
+On X, the **link goes in the last post** of a thread (link posts reach fewer people), the share post links to the **Article**, not Substack, and the Article ends "First published on Substack: <link>". Post when the person can reply for the first hour; the weekly cadence below counts a thread or Article as that day's post on X.
 
 ## Link hygiene & cross-posting
 
@@ -91,9 +103,10 @@ Reach sends people to the profile; make it convert.
 By the time you distribute, the visuals should already exist from the **design-brief** hand-off (per-section images for Substack/Medium, the animated GIF for LinkedIn, or the PDF carousel if one was asked for). Confirm the shared hero is in place — it doubles as the Substack thumbnail and the LinkedIn link-preview.
 
 Check before posting:
-- every image the posts reference, hero included, exists in both `light-assets/` and `dark-assets/`;
-- Substack goes in from `substack-paste.html`, not pasted Markdown;
-- the LinkedIn GIF exists at `light-assets/<n>-<slug>.gif`, loops, and is under LinkedIn's size limits (or, for a carousel, the diagram slides are in the PDF);
+- every image the posts reference, hero included, exists in both `light-assets/` and `dark-assets/` of each platform folder (`substack/`, `medium/`, `linkedin/`, `x/`), as a GIF with a same-name PNG;
+- every platform's text has hashtags;
+- Substack goes in from `substack-paste.html` (or `-dark`), not pasted Markdown;
+- the LinkedIn GIF exists at `dark-assets/<n>-<slug>.gif`, loops, and is under LinkedIn's size limits (or, for a carousel, the diagram slides are in the PDF);
 - no diagram is stale against the final text. If one is, run **refine** before posting.
 
 The interactive `diagrams/<n>-<slug>/<n>-<slug>.html` is a standalone file. If you host it somewhere public, it makes a good "explore the full diagram" link in the Medium article or in a LinkedIn first comment. It's optional, and the usual link hygiene applies.
