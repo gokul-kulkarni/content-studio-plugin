@@ -23,7 +23,9 @@ Save the essay as `substack.md` in the draft folder.
 python3 <ws>/scripts/md2substack.py <draft-folder>
 ```
 
-(`<ws>` is this skill's folder.) The page shows the title and subtitle separately (they go in Substack's own fields), has a **Copy article** button for the body, and puts a yellow marker naming the file to upload wherever an image goes. Hand over the HTML, not the Markdown.
+(`<ws>` is this skill's folder.) The page shows the title and subtitle separately (they go in Substack's own fields), has a **Copy article** button for the body, and puts a yellow marker naming the file to upload wherever an image goes. Hand over the HTML, not the Markdown. Ship **two** paste files: `substack-paste.html` (light images) and `substack-paste-dark.html` (dark). Substack accepts GIFs inline, so the markers and the Markdown point at each image's **GIF** (PNG of the same name is the fallback).
+
+Put the files in `substack/` with its own `light-assets/` and `dark-assets/` (see **design-brief**). Title and subtitle: when the article is about a trending topic, follow the hot-topic title rule in **explore**.
 
 ## Structure
 
@@ -52,7 +54,7 @@ Do this pass last, once the word count is final:
 
 - Keep it scannable: a reader skimming only the title, subtitle, headers, and bold lead-ins should still get the whole arc.
 - **Images are uploaded manually** into the Substack editor at each yellow marker in `substack-paste.html` — the Markdown references (e.g. `light-assets/2-...png`) are just pointers, and every one must exist before hand-over (**design-brief** ships them). Keep Substack light on images (email rendering + deliverability): a shared hero plus a few section diagrams, not one per paragraph. archify diagrams count against that budget.
-- **Diagrams come from archify.** Where a section's beat is diagram-shaped (and always for the mental model), point at the archify render: `![<takeaway caption>](light-assets/<n>-<slug>.png)` with a one-line italic caption under it. Use the **light** PNG; most Substack reading happens in light-mode email. If the PNG doesn't exist yet, leave the pointer and note that **design-brief** renders it (procedure in its `archify.md`). Diagram labels must use the same running-example terms as the prose around them.
+- **Diagrams come from archify.** Where a section's beat is diagram-shaped (and always for the mental model), point at the archify render: `![<takeaway caption>](light-assets/<n>-<slug>.gif)` with a one-line italic caption under it. Use the **light** GIF in `substack-paste.html` (most Substack reading happens in light-mode email) and the dark one in `substack-paste-dark.html`. If the PNG doesn't exist yet, leave the pointer and note that **design-brief** renders it (procedure in its `archify.md`). Diagram labels must use the same running-example terms as the prose around them.
 - The **SEO/meta description, topic categories, launch Note, and posting** all live in the distribute skill — point there once the essay is drafted.
 - For the per-section image specs, use the **design-brief** skill once the content is locked.
 - If the input is an existing rough or overlong draft rather than locked content, use the refine skill instead (restructure, keep ideas).

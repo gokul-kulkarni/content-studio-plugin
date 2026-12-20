@@ -43,6 +43,7 @@ Find the single strongest angle and surface it explicitly. The raw framing is of
 - **Pedantry-bait** — hard dates, exact figures ("70 years"), contestable specifics that invite "well, actually" replies. Strip them unless load-bearing; timeless framing ("always," "every leap") is stronger and unarguable.
 - **Jargon-only framing** — a title/spine built from insider terms ("Agent Hands: Tools & MCP") measurably underperforms a concrete, curiosity-gap one ("Stop Prompting. Start Specifying") on open rate and engagement. Lead with the shift or the stakes in plain words; save the jargon for the body.
 - **Descriptive titles** — a title that just names the topic ("Code review after AI") gets rejected. Propose **2–3 eyebrow-raising titles** (a claim, a reversal or a direct instruction, e.g. "Stop Reading AI's Code"), each with a **narrow, honest subtitle** that scopes the claim so it isn't overstated ("Not first. Not all of it."). Let the person pick at the gate.
+- **Titles that ride a hot topic** — when the piece is about something trending (a new tool, a company's release), keep the strong title and prefix the name: "Rattle's Lesson: Don't Review the Code. Review the Promise." Offer **3–4 options**, including "keep the title, put the name in the subtitle". Name the company in the subtitle too ("Anthropic's Rattle ..."): a bare product name is ambiguous in search. If the hero image shows the title, redraw it when the title changes.
 
 ## Output: the spine + the locked content
 

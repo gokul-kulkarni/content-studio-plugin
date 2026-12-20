@@ -9,9 +9,9 @@
       "name": "content-studio",
       "description": "Turn a raw technical idea into coordinated, publish-ready content for LinkedIn, Substack, and Medium — then measure and improve it.",
       "source": "./",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "category": "productivity",
-      "tags": ["content", "linkedin", "substack", "medium", "writing", "analytics"]
+      "tags": ["content", "linkedin", "substack", "medium", "x", "twitter", "writing", "analytics"]
     }
   ]
 }

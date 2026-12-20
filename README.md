@@ -1,6 +1,6 @@
 # Content Studio
 
-A Claude plugin that turns a raw technical idea into coordinated, publish-ready content for **LinkedIn, Substack, and Medium** — written once as a single locked piece, then faithfully rendered for each platform — and then **measures how it performed** so the next piece is better.
+A Claude plugin that turns a raw technical idea into coordinated, publish-ready content for **LinkedIn, Substack, Medium, and X** — written once as a single locked piece, then faithfully rendered for each platform — and then **measures how it performed** so the next piece is better.
 
 Built for technical writers who cross-post the same thesis everywhere and want the versions to stay in sync.
 
@@ -21,7 +21,7 @@ This keeps LinkedIn, Substack, and Medium telling the *same* story instead of dr
                    lock the thesis + the master content   ── approval gate ──┐
                                                                              │
  2. write-*      → render the locked content per platform:                   │
-                   write-linkedin · write-substack · write-medium           │
+                   write-linkedin · write-substack · write-medium · write-x           │
                                                                              │
  3. design-brief → one design hand-off artifact for Claude Design:           │
                    per-section images (Substack/Medium) + GIF (LinkedIn)
@@ -50,6 +50,7 @@ This keeps LinkedIn, Substack, and Medium telling the *same* story instead of dr
 | `write-linkedin` | 2 | Looping animated **GIF** of the key diagram (uploaded as an image) + caption, first comment, reshare message and LinkedIn-groups message, from the locked content. The PDF carousel is an optional alternative. |
 | `write-substack` | 2 | Long-form essay in Markdown, native to Substack's reading/email format, plus a `substack-paste.html` with a Copy button and image-upload markers (Substack can't take pasted Markdown). |
 | `write-medium` | 2 | Medium article as clean semantic **HTML** (Medium doesn't render pasted Markdown). |
+| `write-x` | 2 | X **thread** (5–7 posts under 280 characters, GIFs on the hook and mid-thread, link in the last post), a single-post alternative, an **X Article** as paste-ready HTML from the Medium version (Premium), the post that shares it, and ready-to-paste image captions. Worked example included. |
 | `refine` | 2–4 | Restructures rough drafts, clears confusions, and runs the cross-asset consistency + change-protocol re-sync, including re-rendering stale archify diagrams. |
 | `design-brief` | 3 | Produces a single **Claude Design hand-off artifact**: concise title + description per section (Substack/Medium images) and a slide-by-slide **PDF** brief when a LinkedIn carousel is wanted. With [archify](https://github.com/tt-a1i/archify) installed, it **renders** every diagram-shaped visual (mental model, flows, timelines, systems) as light/dark PNGs + interactive HTML. |
 | `distribute` | 4 | Posting timing, weekly cadence (Lara Acosta's 60-day blueprint), reshare and groups timing, hashtags/tags, SEO description, Substack launch Note, Medium Boost/publications, canonical cross-posting, link hygiene. |
@@ -123,6 +124,12 @@ Drop any of these in and the matching `*-stats` skill normalizes it into the sha
 **Privacy:** all stats stay local — nothing is sent anywhere. There are no cookies or credentials to manage; you export the files yourself and hand them over.
 
 ## Design principles baked in (learnings)
+
+- **Trending-topic titles** keep the strong title, prefix the name, and name the company in the subtitle.
+- **Images are cropped to content**, light and dark to the same box, shipped as looping GIFs with PNG fallbacks. Dark by default for X, Medium and LinkedIn; Substack gets light and dark paste files.
+- **One folder per platform** (`substack/`, `medium/`, `linkedin/`, `x/`), each with `light-assets/` and `dark-assets/`; masters stay at the top and `package.sh` copies them in.
+- **Show, don't describe:** attach every GIF or image you make.
+- **Hashtags on every platform, every time.**
 
 - **One spine, faithfully rendered.** Every platform carries the identical thesis; assets reinforce, never duplicate.
 - **Lock framing before writing**, and lock the *content* before generating platform posts.

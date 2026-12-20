@@ -18,7 +18,7 @@ Before you write the brief, follow **[archify.md](archify.md)** in this skill's 
 
 ## The hero: generate it, never leave it "to design"
 
-The hero (1.91:1) is part of the hand-off, not a to-do. Write it as an SVG at 1200×628, light and dark, in `diagrams/0-hero/0-hero-light.svg` / `0-hero-dark.svg`, then render each at full intrinsic size (no frame, so no margins):
+The hero (1.91:1) is part of the hand-off, not a to-do. Write it as an SVG at 1200×628, light and dark, in `diagrams/0-hero/0-hero-light.svg` / `0-hero-dark.svg`, then render and crop each with `scripts/make-assets.sh 0-hero hero` (full render first, then crop to content with a slightly bigger margin; GIF included). Plain render for a quick look:
 
 ```bash
 bash <db>/scripts/svg-to-png.sh diagrams/0-hero/0-hero-light.svg light-assets/0-hero.png
@@ -26,12 +26,22 @@ bash <db>/scripts/svg-to-png.sh diagrams/0-hero/0-hero-dark.svg  dark-assets/0-h
 ```
 
 - **Layout:** big title text on the left (two or three lines, one in the accent colour, a smaller line under it); cards or a code stack on the right that show the running example.
-- **Full bleed:** the background `rect` fills the whole canvas; no white margins.
+- **Cropped to content:** the final hero PNG is cropped like every other image (no empty bands). If the hero shows the title and the title changes (see **explore**), redraw it and re-run.
 - **No overlap:** open both PNGs and look at them before handing over. Text must not run into the cards or off the edge; shorten or resize until it doesn't.
 
 ## Ship every file before hand-over
 
 Every article ships **all** its image assets, light and dark, before it is handed over: the hero plus every row in the image table (and every pre-rendered slide). Finish by listing the files and checking they exist, e.g. `ls light-assets/ dark-assets/` against the table. A missing file is a blocker, not a note in the brief.
+
+## Folder layout: one folder per platform
+
+Every draft has `substack/`, `medium/`, `linkedin/` and `x/`, each with its own `light-assets/` and `dark-assets/` so relative image paths in the paste files work. Diagram sources (`diagrams/`), scripts and notes stay at the top level as **masters**. `scripts/package.sh` copies each platform's images in (edit its file lists per article).
+
+**Regenerate at the top, then re-run `package.sh`.** Never edit a copy inside a platform folder.
+
+- **Dark by default** for X, Medium and LinkedIn. **Substack ships two paste files**: `substack-paste.html` (light) and `substack-paste-dark.html` (dark). Light versions are always kept alongside.
+- **GIF first:** every article image is a looping GIF with a same-name PNG fallback; paste files point to the GIFs (see `archify.md`).
+- **Attach what you make.** Show the owner the GIFs and PNGs in your reply, don't just describe them.
 
 ## Principle: fewer graphics, the right ones
 
@@ -63,9 +73,9 @@ These two read as articles, so spec **one image per major section**, plus a shar
 
 For rows that are already rendered (the hero and archify diagrams), the brief tells the design tool **not to redraw them**; they're final. For rows rendered by the design tool, keep the full description.
 
-- The **hero is 1.91:1**; inline section images are **16:9**.
+- The **hero is drawn at 1.91:1** (1200×628) and cropped to content; inline section images are cropped to their content, with no fixed ratio.
 - At least one image should be a self-contained **"mental model" diagram** — the core idea drawn so it's screenshot-worthy on its own (that's how the piece gets pulled back onto LinkedIn/X by others). **Render it with archify** when available, and reuse the explore preview's `candidate.json` if one exists. For a contrast, render both states as the same diagram type with matching labels, plus one caption.
-- Note placement: **Substack images are uploaded manually** at each section; **Medium images carry over** when the rendered HTML is copy-pasted (paths resolving next to the file).
+- Note placement: **Substack images are uploaded manually** at each section (the GIFs); **Medium images carry over** when the rendered HTML is copy-pasted (paths resolving next to the file).
 
 ## Part B — LinkedIn: GIF by default, PDF carousel optional
 
@@ -86,4 +96,5 @@ For rows that are already rendered (the hero and archify diagrams), the brief te
 - Don't drift the running example — the same example shown in the post must appear in the visuals.
 - Don't hand-redraw or restyle a diagram archify already rendered — edit its `candidate.json` and re-render instead.
 - Don't use archify for the hero or for mood/metaphor art; it draws structure, not illustration.
+- Don't pad images into a fixed frame; crop to content.
 - Don't hand over with a hero or any listed image still marked "to design" or missing a light or dark file.

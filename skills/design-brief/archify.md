@@ -68,8 +68,8 @@ diagrams/<n>-<slug>/candidate.json        ← the archify IR (source of truth; r
 diagrams/<n>-<slug>/<n>-<slug>.html       ← interactive standalone diagram (finalize output)
 diagrams/<n>-<slug>/<n>-<slug>-light.svg  ← static exports
 diagrams/<n>-<slug>/<n>-<slug>-dark.svg
-light-assets/<n>-<slug>.png               ← upload-ready raster (light)
-dark-assets/<n>-<slug>.png                ← upload-ready raster (dark)
+light-assets/<n>-<slug>.{gif,png}         ← upload-ready (light), cropped to content
+dark-assets/<n>-<slug>.{gif,png}          ← upload-ready (dark), same crop box
 ```
 
 Set `meta.output` in the candidate to `diagrams/<n>-<slug>/<n>-<slug>.html`. The explore preview uses `<n>` = `preview`.
@@ -88,35 +88,43 @@ $ARCHIFY finalize <type> $D/candidate.json $D/<n>-<slug>.html --quality showcase
 # 2) Static SVGs, light + dark, straight from the candidate
 $ARCHIFY export-svg <type> $D/candidate.json $D/<n>-<slug> --theme both --json
 
-# 3) PNGs for upload (Substack, Medium and LinkedIn don't take SVG)
-bash <db>/scripts/svg-to-png.sh $D/<n>-<slug>-light.svg light-assets/<n>-<slug>.png section
-bash <db>/scripts/svg-to-png.sh $D/<n>-<slug>-dark.svg  dark-assets/<n>-<slug>.png  section
+# 3) PNGs, GIFs: crop to content, light and dark together (see "Crop to content")
+bash <db>/scripts/make-assets.sh <n>-<slug> diagram
 ```
 
-For the last argument of `svg-to-png.sh`, choose the frame by where the image goes:
+## Crop to content (no fixed frame)
 
-| Destination | Frame | Size |
-|---|---|---|
-| Substack / Medium inline section image | `section` | 16:9, 1600×900 (@2x) |
-| LinkedIn carousel slide | `slide` | 4:5, 1080×1350 (@2x) |
-| Square post or thumbnail | `square` | 1:1 |
-| Diagram's natural size | *(omit)* | intrinsic |
+Images are **cropped to their content**. The old fixed 1600×900 section frame left big empty bands above and below a wide diagram, so don't use it for Substack, Medium or X images. `svg-to-png.sh` still has the `section`, `slide` and `square` frames; keep them only for the LinkedIn 4:5 or 1:1 GIF and carousel slides, where the platform dictates the shape.
 
-With a frame, the script scales the diagram to fill about 92% of it and pads with archify's own background colour, so the frame looks seamless and the diagram isn't left small in the middle. Without a frame it renders the SVG at full intrinsic size. The 1.91:1 hero is a hand-written SVG, not an archify diagram; `SKILL.md` covers it.
+- **Render the full image first, then crop.** Never trim a file that is already cropped: it re-trims against the wrong edges.
+- **Crop light and dark to the same box:** the union of both themes' content boxes, so the two sets line up and swap cleanly.
+- **Keep a small margin:** about 20 px at 1x (40 at the 2x render), a bit more on the hero (60 at 2x).
+- **How `scripts/trim.sh` finds the box:** `ffmpeg cropdetect` with `skip=0` (single images, so every frame is analysed), and light backgrounds are negated first so the background reads as black.
 
-### Animated diagrams
+`scripts/make-assets.sh <name> <hero|diagram>` does all of it from the draft folder: renders both themes at 2x uncropped, takes the union box, writes `light-assets/<name>.png` and `dark-assets/<name>.png`, and builds both looping GIFs cropped to the same box. It needs `ffmpeg`, Node and Chrome.
 
-`export-svg --animate-flow` only animates `sequence` and `dataflow` diagrams; a `workflow` comes out static. For a looping GIF of a workflow, bake the pulse into frames with `scripts/live-gif.mjs`, rasterise each frame, and join them with ffmpeg:
+### Animated diagrams: every article image ships as a GIF
+
+Substack and Medium accept GIFs inline, so **every article image ships as a looping GIF, with a PNG of the same name as fallback**, and the paste files point at the GIFs. Make them with `make-assets.sh` (above); this is what it does:
+
+- 12 frames at 12 fps, looping, 128-colour palette, no dither. Keep each GIF small: the Rattle set came out at 44–84 KB. If one is much bigger, crop tighter or cut colours.
+- **Diagrams:** `scripts/live-gif.mjs` draws a yellow dashed flow along the diagram's arrows (`export-svg --animate-flow` only animates `sequence` and `dataflow`; a `workflow` comes out static).
+- **A hand-made hero:** a flowing dashed outline on the key box, as in `scripts/hero-gif.mjs`. That script is an example with the box's coordinates hard-coded; copy it and change the rectangle to the box your hero highlights.
+- **Code blocks** that must be images (X Articles) come from `scripts/code-img.py`, which renders a fenced block of `substack.md` as a code-card SVG.
+
+**Show, don't describe.** Whenever you make an animation or an image, attach the file in your reply so the owner sees it. A LinkedIn GIF animates the article's **own main flow** (for the Rattle essay: the Java and Rattle pipelines side by side), not a generic diagram.
+
+To build a GIF by hand for one diagram:
 
 ```bash
 node <db>/scripts/live-gif.mjs $D/<n>-<slug>-light.svg $D/frames
-for f in $D/frames/*.svg; do bash <db>/scripts/svg-to-png.sh "$f" "${f%.svg}.png" section; done
+for f in $D/frames/*.svg; do bash <db>/scripts/svg-to-png.sh "$f" "${f%.svg}.png"; done
 ffmpeg -y -framerate 12 -i $D/frames/f%02d.png \
-  -vf "scale=1200:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" \
+  -vf "split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=none" \
   -loop 0 light-assets/<n>-<slug>.gif
 ```
 
-Repeat with the dark SVG into `dark-assets/`. Substack and Medium take GIF uploads. LinkedIn takes a GIF uploaded as an image, and it is the default LinkedIn post (see **write-linkedin**); LinkedIn PDF slides stay PNG.
+Crop the frames to the same box as the PNG (`crop=` before `split`), as `make-assets.sh` does. Repeat with the dark SVG into `dark-assets/`. LinkedIn takes a GIF uploaded as an image and it is the default LinkedIn post (see **write-linkedin**); LinkedIn PDF slides stay PNG.
 
 For the LinkedIn GIF, rasterise the frames with the `square` frame (1:1) and scale to 1200×1200, or use the `slide` frame (4:5) and scale to 1080×1350:
 
