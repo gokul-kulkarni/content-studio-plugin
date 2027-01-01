@@ -36,6 +36,11 @@ Turn the **locked master content** for **$ARGUMENTS** into a LinkedIn post. Link
 
 Based on Lara Acosta's 60-day blueprint. Each week is 4 posts across Educate, Storytell and Sell. The article's GIF post is one of them; the **distribute** skill has the cadence and the profile setup.
 
+**Short posts:**
+
+- **Monday Storytell** tells a story about the topic of Tuesday's article, leads into it, and ends with a "Tomorrow: ..." line naming what's coming.
+- **Use the author's own stories** (ask for one if you don't have it). Never say or imply that an AI bot writes or plans their content: readers then feel the work isn't original.
+
 ## The carousel (optional alternative, ≈8–11 slides)
 
 ## The carousel (≈8–11 slides)
@@ -59,6 +64,7 @@ Keep slides to a few short lines; they must be readable on a phone.
 The text above the carousel:
 
 - **Hook line** consistent with slide 1. It must work alone: only the first line shows before "...more", so make it a question or a surprising number.
+- **Anti-generic pass on the hook** (before it locks): offer several options, reject the safe, average first pick, and recommend one only this piece could carry.
 - **2–4 short prose paragraphs** expanding the arc (single-sentence paragraphs and line breaks read well in-feed).
 - **"Swipe through 👇"** to point at the deck.
 - **CTA to the long-form** ("Full essay on Substack — link in the comments") and an **open question** to invite replies.

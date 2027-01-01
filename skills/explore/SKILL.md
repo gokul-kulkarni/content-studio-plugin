@@ -45,6 +45,8 @@ Find the single strongest angle and surface it explicitly. The raw framing is of
 - **Descriptive titles** — a title that just names the topic ("Code review after AI") gets rejected. Propose **2–3 eyebrow-raising titles** (a claim, a reversal or a direct instruction, e.g. "Stop Reading AI's Code"), each with a **narrow, honest subtitle** that scopes the claim so it isn't overstated ("Not first. Not all of it."). Let the person pick at the gate.
 - **Titles that ride a hot topic** — when the piece is about something trending (a new tool, a company's release), keep the strong title and prefix the name: "Rattle's Lesson: Don't Review the Code. Review the Promise." Offer **3–4 options**, including "keep the title, put the name in the subtitle". Name the company in the subtitle too ("Anthropic's Rattle ..."): a bare product name is ambiguous in search. If the hero image shows the title, redraw it when the title changes.
 
+**Anti-generic pass (before a title locks).** Put several options side by side, treat the first one that came to mind as the safe, average one, and reject it. Recommend one that only this piece, with its own example or claim, could carry.
+
 ## Output: the spine + the locked content
 
 End with three things:
@@ -64,6 +66,8 @@ When proposing topics, label each with the theme it serves and keep the mix bala
 - **Sell** — case studies, soft pitches.
 
 Cadence: the usual suggestion is 4 posts a week; the owner does 2 articles (Tue and Thu). Don't change the article cadence. Fill the gap with short LinkedIn-only posts, themed the same way.
+
+**The author's own stories.** Build angles and short posts on things the author did, saw or got wrong; ask for the story rather than inventing one. Never say or imply that an AI bot writes or plans their content: readers then feel the work isn't original.
 
 ## Optional: preview the mental model as a diagram
 
