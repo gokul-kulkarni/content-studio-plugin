@@ -84,6 +84,8 @@ Each week has 4 posts mixed across **Educate, Storytell and Sell**:
 | Thu | Article + its GIF post |
 | Fri | Short Educate post |
 
+Monday's story is about the topic of Tuesday's article and ends with a "Tomorrow: ..." line (see **write-linkedin**).
+
 Keep the Sell posts few, and point them at the Featured offer.
 
 ## Calls to action
@@ -97,6 +99,8 @@ Reach sends people to the profile; make it convert.
 - **Headline:** what you do, who for, how, and a reason to follow.
 - **Banner:** a clear statement, the transformation, and social proof.
 - **Featured:** a landing page, not just viral posts: the newsletter (Substack), the best article, and an offer or lead magnet.
+- **No publishing days** in any public profile text (bios, banners, headlines): never promise when you post.
+- **Substack bio:** at most 250 characters.
 
 ## Note on assets
 
